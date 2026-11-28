@@ -328,7 +328,7 @@ export class RemoteServer {
         lastActiveEpisodeId: s.lastActiveEpisodeId,
         episodes: s.episodes.map((e) => ({
           id: e.id,
-          title: e.title,
+          title: e.tmdbTitle || e.title,
           seasonName: e.seasonName,
           episodeNumber: e.episodeNumber,
           completed: e.completed,

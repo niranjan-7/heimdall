@@ -4,13 +4,13 @@ import type { Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 
 // Content Security Policy for the packaged app's window. Scripts and styles come only from the app
-// itself; images may also come from AniList/TMDB (https), data: URLs and the thumbnail protocol.
+// itself; images may also come from AniList/TMDB (https), data: URLs and the thumbnail and image protocols.
 // Added to production builds only: the dev server injects an inline script that this would block.
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https: heimdall-thumb:",
+  "img-src 'self' data: blob: https: heimdall-thumb: heimdall-image:",
   "font-src 'self' data:",
   "connect-src 'self'",
   "object-src 'none'",

@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import { Series, Episode, VlcStateUpdate } from '../../../shared/types'
 import { formatTime } from '../utils/formatters'
+import { imageSrc } from '../utils/images'
+import { sourceOf } from '../../../shared/seriesSource'
 import { SubtitleSyncWidget } from './SubtitleSyncWidget'
 import { FillerMatchModal } from './FillerMatchModal'
 import {
@@ -119,6 +121,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
   const watchedOnDisk = series.episodes.filter((e) => !e.fileMissing && e.completed).length
 
   const isAniList = Boolean(series.aniListId && series.aniListTotalEpisodes)
+  const isTmdb = sourceOf(series) === 'tmdb'
   const aniProgress = series.aniListProgress || completedEpisodes
   const aniTotal = series.aniListTotalEpisodes || totalEpisodes
   const aniPercent = Math.min(100, Math.round((aniProgress / aniTotal) * 100))
@@ -146,7 +149,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
       {series.bannerImage && (
         <div
           className="absolute inset-0 bg-cover bg-center opacity-15 filter blur-[2px] pointer-events-none"
-          style={{ backgroundImage: `url(${series.bannerImage})` }}
+          style={{ backgroundImage: `url(${imageSrc(series.bannerImage)})` }}
         />
       )}
 
@@ -161,7 +164,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
           {series.coverImage && (
             <div className="relative shrink-0 hidden sm:block">
               <img
-                src={series.coverImage}
+                src={imageSrc(series.coverImage)}
                 alt={series.aniListTitle || series.title}
                 className="w-24 h-36 object-cover rounded-xl border border-surface-border shadow-xl ring-1 ring-white/10"
               />
@@ -186,6 +189,13 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                 <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-sky-500/15 text-sky-400 border border-sky-500/30 flex items-center gap-1">
                   <Sparkles className="w-3 h-3" />
                   AniList Linked
+                </span>
+              ) : null}
+
+              {isTmdb ? (
+                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-teal-500/15 text-teal-300 border border-teal-500/30 flex items-center gap-1">
+                  <Tv className="w-3 h-3" />
+                  TMDB Linked
                 </span>
               ) : null}
 
@@ -218,6 +228,19 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
               {series.aniListTitle || series.title}
             </h2>
 
+            {isTmdb && (series.firstAirYear || series.network || series.genres?.length) ? (
+              <p className="text-xs text-zinc-300 flex items-center gap-1.5 flex-wrap">
+                {[series.firstAirYear, series.network, ...(series.genres ?? []).slice(0, 3)]
+                  .filter(Boolean)
+                  .join(' • ')}
+              </p>
+            ) : null}
+            {isTmdb && series.overview ? (
+              <p className="text-xs text-zinc-400 leading-relaxed line-clamp-3 max-w-xl">
+                {series.overview}
+              </p>
+            ) : null}
+
             <p
               className="text-xs text-zinc-400 font-mono truncate max-w-lg"
               title={series.rootPath}
@@ -232,7 +255,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                 className="px-3 py-1.5 rounded-lg bg-sky-950/60 hover:bg-sky-900/60 text-sky-200 border border-sky-800/50 text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm"
               >
                 <Sparkles className="w-3.5 h-3.5 text-sky-400" />
-                {series.aniListId ? 'Match / Change AniList' : 'Match AniList'}
+                {sourceOf(series) ? 'Fix Match' : 'Match Series'}
               </button>
 
               {series.aniListId ? (
@@ -247,24 +270,28 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
                 </button>
               ) : null}
 
-              <button
-                onClick={handleFetchFiller}
-                disabled={fetchingFiller}
-                title={series.fillerStats ? "Download the filler list again from AnimeFillerList" : "Fetch manga canon & filler breakdown from AnimeFillerList"}
-                className="px-3 py-1.5 rounded-lg bg-rose-950/40 hover:bg-rose-900/50 text-rose-300 hover:text-rose-100 border border-rose-800/40 text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer shadow-sm"
-              >
-                <BookOpen className={`w-3.5 h-3.5 text-rose-400 ${fetchingFiller ? 'animate-spin' : ''}`} />
-                {fetchingFiller ? 'Fetching...' : series.fillerStats ? 'Refresh Filler Data' : 'Fetch Filler Guide'}
-              </button>
+              {!isTmdb && (
+                <>
+                  <button
+                    onClick={handleFetchFiller}
+                    disabled={fetchingFiller}
+                    title={series.fillerStats ? "Download the filler list again from AnimeFillerList" : "Fetch manga canon & filler breakdown from AnimeFillerList"}
+                    className="px-3 py-1.5 rounded-lg bg-rose-950/40 hover:bg-rose-900/50 text-rose-300 hover:text-rose-100 border border-rose-800/40 text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer shadow-sm"
+                  >
+                    <BookOpen className={`w-3.5 h-3.5 text-rose-400 ${fetchingFiller ? 'animate-spin' : ''}`} />
+                    {fetchingFiller ? 'Fetching...' : series.fillerStats ? 'Refresh Filler Data' : 'Fetch Filler Guide'}
+                  </button>
 
-              <button
-                onClick={() => setFillerMatchOpen(true)}
-                title="Pick the right AnimeFillerList show, set an episode offset, or unlink"
-                className="px-3 py-1.5 rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 hover:text-zinc-100 border border-zinc-700/60 text-xs font-medium flex items-center gap-1.5 transition-colors"
-              >
-                <Link2 className="w-3.5 h-3.5 text-rose-400" />
-                Fix Filler Match
-              </button>
+                  <button
+                    onClick={() => setFillerMatchOpen(true)}
+                    title="Pick the right AnimeFillerList show, set an episode offset, or unlink"
+                    className="px-3 py-1.5 rounded-lg bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 hover:text-zinc-100 border border-zinc-700/60 text-xs font-medium flex items-center gap-1.5 transition-colors"
+                  >
+                    <Link2 className="w-3.5 h-3.5 text-rose-400" />
+                    Fix Filler Match
+                  </button>
+                </>
+              )}
 
               <button
                 onClick={onAddSeason}
