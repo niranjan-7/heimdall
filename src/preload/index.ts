@@ -8,6 +8,7 @@ import {
   VlcStateUpdate,
   AniListMediaInfo,
   TmdbMovieSearchResult,
+  TmdbTvSearchResult,
   AppNotification,
   SubtitleDownloadResult,
   RemoteServerInfo,
@@ -59,6 +60,8 @@ export interface IElectronAPI {
   toggleMovieCompleted: (movieId: string, completed?: boolean) => Promise<Movie | null>
   resetMovieProgress: (movieId: string) => Promise<Movie | null>
   searchTmdb: (query: string, year?: number) => Promise<TmdbMovieSearchResult[]>
+  searchTmdbTv: (query: string, year?: number) => Promise<TmdbTvSearchResult[]>
+  linkTmdbSeries: (seriesId: string, tmdbId: number) => Promise<Series>
   fixMovieMatch: (movieId: string, tmdbId: number) => Promise<Movie>
 
   // Subtitle Sync
@@ -203,6 +206,8 @@ const api: IElectronAPI = {
     ipcRenderer.invoke('movies:toggle-completed', movieId, completed),
   resetMovieProgress: (movieId) => ipcRenderer.invoke('movies:reset-progress', movieId),
   searchTmdb: (query, year) => ipcRenderer.invoke('tmdb:search', query, year),
+  searchTmdbTv: (query, year) => ipcRenderer.invoke('tmdb:search-tv', query, year),
+  linkTmdbSeries: (seriesId, tmdbId) => ipcRenderer.invoke('series:link-tmdb', seriesId, tmdbId),
   fixMovieMatch: (movieId, tmdbId) => ipcRenderer.invoke('movies:fix-match', movieId, tmdbId),
 
   // Subtitle Sync

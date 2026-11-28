@@ -30,6 +30,15 @@ export interface Episode {
   fillerType?: FillerCategory
   fillerLabel?: string
   fileMissing?: boolean
+  /** Episode details from TMDB, set when the series is matched to TMDB. */
+  tmdbTitle?: string
+  /** ISO date (YYYY-MM-DD). */
+  airDate?: string
+  overview?: string
+  stillUrl?: string
+  /** Season and episode this file was matched to on TMDB. */
+  seasonNumber?: number
+  tmdbEpisodeNumber?: number
 }
 
 export interface AniListMediaInfo {
@@ -76,6 +85,61 @@ export interface Series {
   fillerMatchSource?: 'auto' | 'manual'
   /** Added to local episode numbers to get the filler page's absolute numbering. */
   fillerEpisodeOffset?: number
+  /** Where the title, artwork and episode details come from. null = nothing matched yet. */
+  metadataSource?: MetadataSource | null
+  tmdbId?: number | null
+  overview?: string | null
+  genres?: string[]
+  network?: string | null
+  firstAirYear?: number | null
+}
+
+export type MetadataSource = 'anilist' | 'tmdb'
+
+export interface TmdbTvSearchResult {
+  id: number
+  name: string
+  originalName?: string
+  firstAirYear?: number
+  posterUrl?: string
+  backdropUrl?: string
+  overview?: string
+  voteAverage?: number
+  genreIds: number[]
+  originCountry: string[]
+  popularity: number
+}
+
+export interface TmdbTvSeasonInfo {
+  seasonNumber: number
+  episodeCount: number
+  name?: string
+}
+
+export interface TmdbTvDetails {
+  id: number
+  name: string
+  originalName?: string
+  firstAirYear?: number
+  overview?: string
+  genres: string[]
+  network?: string
+  status?: string
+  posterUrl?: string
+  backdropUrl?: string
+  seasons: TmdbTvSeasonInfo[]
+  imdbId?: string
+  tvdbId?: number
+}
+
+export interface TmdbEpisodeInfo {
+  seasonNumber: number
+  episodeNumber: number
+  name: string
+  airDate?: string
+  overview?: string
+  stillUrl?: string
+  runtimeMinutes?: number
 }
 
 export interface FillerShowOption {
