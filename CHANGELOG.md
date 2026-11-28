@@ -7,6 +7,11 @@ GitHub release, so write it for the people who use the app.
 
 ## [Unreleased]
 
+### Added
+- Interface motion: cards ease in, lift on hover, and windows pop open. Choose Off, Subtle (the
+  default) or Full in Settings → Interface Motion. Motion is turned off automatically when your system
+  asks for reduced motion.
+
 ## [1.6.0] - 2026-11-28
 
 ### Added
