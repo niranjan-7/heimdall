@@ -8,6 +8,9 @@ GitHub release, so write it for the people who use the app.
 ## [Unreleased]
 
 ### Added
+- Interface motion: cards ease in, lift on hover, and windows pop open. Choose Off, Subtle (the
+  default) or Full in Settings → Interface Motion. Motion is turned off automatically when your system
+  asks for reduced motion.
 - **TV show details from TMDB.** Shows that are not anime now get their poster, backdrop, summary,
   genres, network and first-air year, and each episode gets its title, air date, summary and a still
   image. Episodes are matched from `S01E05`-style names, from `Season 2` folders, or, in one flat
