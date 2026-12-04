@@ -636,7 +636,14 @@ export const App: React.FC = () => {
               ...prev,
               series: prev.series.map((s) => (s.id === updatedSeries.id ? updatedSeries : s))
             }))
-            showToast('success', `Linked "${updatedSeries.aniListTitle || updatedSeries.title}" to AniList`)
+            showToast(
+              'success',
+              updatedSeries.metadataSource === 'tmdb'
+                ? `Linked "${updatedSeries.title}" to TMDB`
+                : updatedSeries.aniListId
+                  ? `Linked "${updatedSeries.aniListTitle || updatedSeries.title}" to AniList`
+                  : `Unlinked "${updatedSeries.title}"`
+            )
           }}
         />
       )}

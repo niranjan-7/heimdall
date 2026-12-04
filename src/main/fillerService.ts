@@ -262,6 +262,15 @@ export class FillerService {
     this.clearSeriesFiller(series)
   }
 
+  /** Removes the filler link and data even if the user picked the match by hand. */
+  public clearAll(series: Series): void {
+    delete series.fillerSlug
+    delete series.fillerMatchSource
+    delete series.fillerEpisodeOffset
+    delete series.lastFillerSyncAt
+    this.clearSeriesFiller(series)
+  }
+
   private clearSeriesFiller(series: Series): void {
     applyFillerToEpisodes(series.episodes, null)
     delete series.fillerStats

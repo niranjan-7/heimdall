@@ -11,6 +11,23 @@ GitHub release, so write it for the people who use the app.
 - Interface motion: cards ease in, lift on hover, and windows pop open. Choose Off, Subtle (the
   default) or Full in Settings → Interface Motion. Motion is turned off automatically when your system
   asks for reduced motion.
+- **TV show details from TMDB.** Shows that are not anime now get their poster, backdrop, summary,
+  genres, network and first-air year, and each episode gets its title, air date, summary and a still
+  image. Episodes are matched from `S01E05`-style names, from `Season 2` folders, or, in one flat
+  folder, from absolute numbering ("Episode 30" is season 2, episode 6). Extras without a number are
+  left out.
+- **Fix match works for both sources.** The window now has AniList and TMDB tabs. Linking one source
+  replaces the other, and Unlink clears either.
+- **Artwork is saved on your computer** the first time it is shown, so posters and banners from
+  AniList and TMDB still appear offline. (The phone remote still loads its pictures from the web.)
+- Settings has a field for your own TMDB API key, for when the shared one is rate-limited.
+
+### Changed
+- A new series is no longer linked to the first AniList result. Heimdall now scores AniList and TMDB
+  candidates on title, the year in the folder name, and whether the files look like anime, and links
+  nothing if no candidate is a good match. Before, a Western show could be attached to the nearest
+  sounding anime. Use Fix match if one is not found.
+- A show matched to TMDB has no filler guide or AniList sync, since those only exist for anime.
 
 ## [1.6.0] - 2026-11-28
 

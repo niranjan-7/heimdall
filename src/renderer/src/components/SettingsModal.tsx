@@ -704,6 +704,24 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                   className="w-full px-3 py-2 text-xs bg-zinc-950 border border-surface-border rounded-xl text-zinc-200 focus:outline-none focus:border-bifrost-amber font-mono"
                 />
               </div>
+
+              <div className="sm:col-span-2">
+                <label className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">
+                  TMDB API Key (Optional)
+                </label>
+                <input
+                  type="text"
+                  value={settings.tmdbApiKey || ''}
+                  onChange={(e) => setSettings({ ...settings, tmdbApiKey: e.target.value })}
+                  placeholder="Your own TMDB v3 key (optional)"
+                  className="w-full px-3 py-2 text-xs bg-zinc-950 border border-surface-border rounded-xl text-zinc-200 focus:outline-none focus:border-bifrost-amber font-mono"
+                />
+                <p className="text-[10px] text-zinc-500 mt-1 leading-snug">
+                  Used for movie and TV show details. Heimdall includes a shared key; if searches start
+                  failing, create a free key at themoviedb.org (Settings, then API) and paste the
+                  &quot;API Key&quot; here.
+                </p>
+              </div>
             </div>
 
             <div className="flex items-center justify-between pt-1 border-t border-zinc-800/60">

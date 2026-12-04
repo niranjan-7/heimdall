@@ -1,6 +1,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { useMotion } from '../motion/MotionProvider'
+import { imageSrc } from '../utils/images'
 import { Series, Movie, UITheme } from '../../../shared/types'
 import {
   Eye,
@@ -154,7 +155,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
                   {series.coverImage ? (
                     <img
-                      src={series.coverImage}
+                      src={imageSrc(series.coverImage)}
                       alt={series.aniListTitle || series.title}
                       className="w-10 h-14 object-cover rounded-md shrink-0 border border-surface-border shadow-sm"
                     />

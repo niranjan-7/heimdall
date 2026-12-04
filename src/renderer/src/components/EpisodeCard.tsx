@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Episode } from '../../../shared/types'
 import { formatTime, formatRelativeTime, calculateProgress } from '../utils/formatters'
+import { imageSrc } from '../utils/images'
 import { Play, Check, RotateCcw, Radio, Film, Archive } from 'lucide-react'
 
 interface EpisodeCardProps {
@@ -30,10 +31,19 @@ export const EpisodeCard: React.FC<EpisodeCardProps> = ({
   onToggleSelect
 }) => {
   const [thumbError, setThumbError] = useState(false)
+  const [stillError, setStillError] = useState(false)
   const progressPercent = calculateProgress(episode.timeSec, episode.durationSec)
   const relativeWatched = formatRelativeTime(episode.lastWatchedAt)
 
   const thumbUrl = `heimdall-thumb:///${encodeURIComponent(episode.id)}`
+  // Without a frame taken from the file, a TMDB still is better than an empty placeholder.
+  const stillUrl = stillError ? undefined : imageSrc(episode.stillUrl)
+
+  // "S2E5 · Title" when TMDB knows the episode; the cleaned file name otherwise.
+  const displayTitle = episode.tmdbTitle
+    ? `${episode.seasonNumber ? `S${episode.seasonNumber}E${episode.tmdbEpisodeNumber} · ` : ''}${episode.tmdbTitle}`
+    : episode.title
+  const infoLine = [episode.airDate, episode.overview].filter(Boolean).join(' — ')
 
   const handleCardClick = (e: React.MouseEvent) => {
     if (isSelectionMode && onToggleSelect) {
@@ -71,6 +81,13 @@ export const EpisodeCard: React.FC<EpisodeCardProps> = ({
             src={thumbUrl}
             alt={episode.title}
             onError={() => setThumbError(true)}
+            className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-300"
+          />
+        ) : stillUrl ? (
+          <img
+            src={stillUrl}
+            alt={displayTitle}
+            onError={() => setStillError(true)}
             className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-300"
           />
         ) : (
@@ -231,9 +248,9 @@ export const EpisodeCard: React.FC<EpisodeCardProps> = ({
             episode.completed ? 'text-zinc-400 line-through' : 'text-zinc-100'
           }`}
           style={{ textShadow: '0 1px 3px rgba(0,0,0,0.6)' }}
-          title={episode.title}
+          title={infoLine ? `${displayTitle}\n${infoLine}` : displayTitle}
         >
-          {episode.title}
+          {displayTitle}
         </h4>
 
         <div className="flex items-center justify-between text-xs text-zinc-300 font-mono">

@@ -23,6 +23,13 @@ import { SubtitleSyncService } from './subtitleSyncService'
 import { SubtitleDownloadService } from './subtitleDownloadService'
 import { RemoteServer } from './remoteServer'
 import { TmdbService } from './tmdbService'
+import { ImageCache, mimeTypeFor } from './imageCache'
+import { IMAGE_SCHEME, originalImageUrl } from '../shared/imageUrl'
+import {
+  SeriesMetadataService,
+  clearTmdbFields,
+  sourceOf
+} from './seriesMetadata'
 import { UpdateService } from './updateService'
 import { scanSeriesFolders } from './folderScanner'
 import { scanMoviesFolder } from './movieScanner'
@@ -32,6 +39,16 @@ import { Series, Movie, Episode, FreeSpacePreview, DeleteEpisodesResult, SyncTar
 protocol.registerSchemesAsPrivileged([
   {
     scheme: 'heimdall-thumb',
+    privileges: {
+      standard: true,
+      secure: true,
+      supportFetchAPI: true,
+      bypassCSP: true
+    }
+  },
+  {
+    // Artwork from AniList and TMDB, saved on first use (see imageCache.ts)
+    scheme: IMAGE_SCHEME,
     privileges: {
       standard: true,
       secure: true,
@@ -55,6 +72,8 @@ let subtitleSyncService: SubtitleSyncService
 let subtitleDownloadService: SubtitleDownloadService
 let remoteServer: RemoteServer
 let tmdbService: TmdbService
+let seriesMetadata: SeriesMetadataService
+let imageCache: ImageCache
 let updateService: UpdateService
 
 function initTray(): void {
@@ -213,6 +232,22 @@ function registerCustomProtocols(): void {
     }
     return new Response('Not found', { status: 404 })
   })
+
+  protocol.handle(IMAGE_SCHEME, async (request) => {
+    try {
+      const original = originalImageUrl(request.url)
+      const file = original ? await imageCache.get(original) : null
+      if (file) {
+        const res = await net.fetch(pathToFileURL(file).toString())
+        return new Response(res.body, {
+          headers: { 'Content-Type': mimeTypeFor(file), 'Cache-Control': 'max-age=86400' }
+        })
+      }
+    } catch (e) {
+      console.error('Image protocol error:', e)
+    }
+    return new Response('Not found', { status: 404 })
+  })
 }
 
 async function syncSeriesToAniList(
@@ -349,6 +384,22 @@ function mergeFillerFields(latest: Series, enriched: Series): Series {
  * never blocks the UI: network work runs on a copy and is merged afterwards.
  * `force` ignores the cache TTL ("Refresh filler data").
  */
+/** Re-reads TMDB details for a TMDB-matched series (new files, new season) without blocking. */
+function refreshTmdbEpisodes(seriesId: string): void {
+  const series = storageService.getSeries(seriesId)
+  if (!series || sourceOf(series) !== 'tmdb') return
+  seriesMetadata
+    .refreshEpisodes(series)
+    .then((changed) => {
+      if (!changed) return
+      storageService.addOrUpdateSeries(series)
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('series:updated', series)
+      }
+    })
+    .catch(() => {})
+}
+
 async function syncSeriesFillerData(
   seriesId: string,
   notify = false,
@@ -357,6 +408,8 @@ async function syncSeriesFillerData(
   try {
     const series = storageService.getSeries(seriesId)
     if (!series) return null
+    // Filler guides only exist for anime; a show matched to TMDB has none.
+    if (series.metadataSource === 'tmdb') return series
 
     const working: Series = JSON.parse(JSON.stringify(series))
     const { series: enriched, unavailable } = await fillerService.enrichSeries(working, { force })
@@ -503,23 +556,33 @@ function registerIpcHandlers(): void {
     storageService.addOrUpdateSeries(newSeries)
     thumbnailService.queueSeries(newSeries)
 
-    anilistService.searchAnime(title).then((results) => {
-      if (results.length > 0) {
-        const top = results[0]
-        newSeries.aniListId = top.id
-        newSeries.coverImage = top.coverImage?.extraLarge || top.coverImage?.large
-        newSeries.bannerImage = top.bannerImage
-        const animeTitle = top.title.english || top.title.romaji
-        newSeries.aniListTitle = animeTitle
-        if (animeTitle) {
-          newSeries.title = animeTitle
+    // Find where this series' details come from. Nothing below the match threshold is linked.
+    seriesMetadata
+      .decide(newSeries)
+      .then(async (decision) => {
+        if (decision.source === 'anilist') {
+          const top = decision.media
+          newSeries.metadataSource = 'anilist'
+          newSeries.aniListId = top.id
+          newSeries.coverImage = top.coverImage?.extraLarge || top.coverImage?.large
+          newSeries.bannerImage = top.bannerImage
+          const animeTitle = top.title.english || top.title.romaji
+          newSeries.aniListTitle = animeTitle
+          if (animeTitle) {
+            newSeries.title = animeTitle
+          }
+        } else if (decision.source === 'tmdb') {
+          await seriesMetadata.linkTmdb(newSeries, decision.result.id)
+          fillerService.clearAll(newSeries)
+        } else {
+          return
         }
         storageService.addOrUpdateSeries(newSeries)
         if (mainWindow && !mainWindow.isDestroyed()) {
           mainWindow.webContents.send('series:updated', newSeries)
         }
-      }
-    })
+      })
+      .catch((err) => console.warn('Could not match the new series:', err))
 
     return newSeries
   })
@@ -541,6 +604,7 @@ function registerIpcHandlers(): void {
     storageService.addOrUpdateSeries(series)
 
     thumbnailService.queueSeries(series)
+    refreshTmdbEpisodes(series.id)
     return series
   })
 
@@ -648,12 +712,14 @@ function registerIpcHandlers(): void {
       series.additionalPaths,
       series.episodes
     )
-    series.title = series.aniListTitle || title
+    // A TMDB-matched series keeps the title TMDB gave it.
+    series.title = series.aniListTitle || (sourceOf(series) === 'tmdb' ? series.title : title)
     series.episodes = episodes
     series.updatedAt = Date.now()
     storageService.addOrUpdateSeries(series)
 
     thumbnailService.queueSeries(series)
+    refreshTmdbEpisodes(series.id)
     return series
   })
 
@@ -841,6 +907,20 @@ function registerIpcHandlers(): void {
     }
   )
 
+  // TMDB TV Integration IPC
+  ipcMain.handle('tmdb:search-tv', async (_event, query: string, year?: number) => {
+    return await tmdbService.searchTv(query, year ?? null, storageService.getSettings().tmdbApiKey)
+  })
+
+  ipcMain.handle('series:link-tmdb', async (_event, seriesId: string, tmdbId: number) => {
+    const series = storageService.getSeries(seriesId)
+    if (!series) throw new Error('Series not found')
+    await seriesMetadata.linkTmdb(series, tmdbId)
+    fillerService.clearAll(series)
+    storageService.addOrUpdateSeries(series)
+    return series
+  })
+
   // AniList Integration IPC
   ipcMain.handle('anilist:search', async (_event, query: string) => {
     return await anilistService.searchAnime(query)
@@ -881,6 +961,8 @@ function registerIpcHandlers(): void {
       if (!series) throw new Error('Series not found')
 
       const previousAniListId = series.aniListId
+      clearTmdbFields(series)
+      series.metadataSource = 'anilist'
       series.aniListId = media.id
       series.coverImage = media.coverImage || null
       series.bannerImage = media.bannerImage || null
@@ -962,6 +1044,8 @@ function registerIpcHandlers(): void {
     series.coverImage = null
     series.bannerImage = null
     series.aniListTitle = null
+    clearTmdbFields(series)
+    series.metadataSource = null
     fillerService.resetAutoMatch(series)
     series.title = basename(series.rootPath)
     series.updatedAt = Date.now()
@@ -1091,6 +1175,14 @@ app.whenReady().then(() => {
   })
   subtitleDownloadService = new SubtitleDownloadService(storageService, subtitleSyncService)
   tmdbService = new TmdbService()
+  const tmdbKey = (): string | undefined => storageService.getSettings().tmdbApiKey
+  seriesMetadata = new SeriesMetadataService({
+    searchAniList: (q) => anilistService.searchAnime(q),
+    searchTv: (q) => tmdbService.searchTv(q, null, tmdbKey()),
+    getTv: (id) => tmdbService.getTv(id, tmdbKey()),
+    getSeason: (id, n) => tmdbService.getSeason(id, n, tmdbKey())
+  })
+  imageCache = new ImageCache(join(app.getPath('userData'), 'cache', 'images'))
   updateService = new UpdateService(() => mainWindow, storageService)
   remoteServer = new RemoteServer(storageService, vlcController, thumbnailService)
   remoteServer.startIfEnabled()

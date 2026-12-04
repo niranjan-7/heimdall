@@ -431,6 +431,15 @@ Today series metadata only comes from AniList, so western TV gets nothing.
 
 **Tests:** filename → (season, episode) mapping; source selection heuristic on a fixture list of 30 titles.
 
+**Status: implemented on branch `phase-1-6-tmdb-tv`.**
+- `tmdbService.ts`: `searchTv`, `getTv` (with external ids), `getSeason`; one retry after a 429.
+- `seriesMatcher.ts`: AniList and TMDB candidates are scored on title similarity (also against the part of a title before a colon), the year in the folder name and anime-ness of the files; below 0.80 nothing is linked. Replaces the old "first AniList result wins". 30+ title cases in `tests/seriesMatcher.test.ts`.
+- `episodeMapper.ts` + `seriesMetadata.ts`: season from file name, then folder; flat folders use season 1 or absolute numbering; extras stay unmatched. TMDB fields on `Series` and `Episode` as planned; a series has one source (`metadataSource`), linking one clears the other. TMDB shows skip filler and AniList sync.
+- Fix match window has AniList and TMDB tabs; Settings has a TMDB key field.
+- Artwork cache: `heimdall-image://` protocol saves AniList/TMDB images on first use under `userData/cache/images` (allowed hosts only).
+- Not done: reusing the TMDB tab in the movie match modal; the phone remote still loads pictures from the web; no size limit on the image cache; existing series are not re-matched automatically (use Fix match); a "Re-detect" action; mixed-season edge cases such as one flat folder holding several seasons that also use per-season numbering.
+- Not verified: against the live TMDB API (all tests use recorded shapes and fakes), and the image protocol and tabbed window in the running app.
+
 ---
 
 ## Phase 1.7 — Scrobbling decision & parser tests

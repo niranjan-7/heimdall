@@ -63,6 +63,8 @@ if (typeof window !== 'undefined' && !window.api) {
     nudgeMovieSubtitleDelay: async () => ({ currentDelay: 0 }),
     resetSubtitleDelay: async () => ({ currentDelay: 0 }),
     resetMovieSubtitleDelay: async () => ({ currentDelay: 0 }),
+    searchTmdbTv: async () => [],
+    linkTmdbSeries: async () => ({}) as any,
     getSubtitleDelay: async () => 0,
     downloadSubtitle: async () => ({
       success: false,
