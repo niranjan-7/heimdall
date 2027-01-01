@@ -54,7 +54,7 @@ export const MovieCard: React.FC<MovieCardProps> = ({
             <Film className="w-10 h-10 stroke-1 text-zinc-600 mb-2" />
             <span className="text-xs font-bold text-zinc-300 line-clamp-2">{movie.title}</span>
             {movie.year && (
-              <span className="text-[10px] text-zinc-500 font-mono mt-1">({movie.year})</span>
+              <span className="text-xs text-zinc-500 font-mono mt-1">({movie.year})</span>
             )}
           </div>
         )}
@@ -76,7 +76,7 @@ export const MovieCard: React.FC<MovieCardProps> = ({
         <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5 z-10">
           <div className="flex items-center gap-1.5">
             {movie.resolution && (
-              <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-black bg-black/80 backdrop-blur-sm text-bifrost-amber border border-bifrost-amber/40 shadow-sm">
+              <span className="px-1.5 py-0.5 rounded text-xs font-mono font-black bg-black/80 backdrop-blur-sm text-bifrost-amber border border-bifrost-amber/40 shadow-sm">
                 {movie.resolution}
               </span>
             )}
@@ -84,7 +84,7 @@ export const MovieCard: React.FC<MovieCardProps> = ({
             {movie.filePaths.length > 1 && (
               <span
                 title={`${movie.filePaths.length} Parts (CD1, CD2...)`}
-                className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-950/80 backdrop-blur-sm text-indigo-300 border border-indigo-700/50 flex items-center gap-0.5"
+                className="px-1.5 py-0.5 rounded text-xs font-bold bg-indigo-950/80 backdrop-blur-sm text-indigo-300 border border-indigo-700/50 flex items-center gap-0.5"
               >
                 <Layers className="w-3 h-3" />
                 {movie.filePaths.length}P
@@ -127,7 +127,7 @@ export const MovieCard: React.FC<MovieCardProps> = ({
         </div>
 
         {/* Bottom Card Badges: Rating & Duration */}
-        <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[11px] font-mono text-zinc-300 z-10 pointer-events-none">
+        <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-xs font-mono text-zinc-300 z-10 pointer-events-none">
           {movie.rating ? (
             <span className="px-1.5 py-0.5 rounded bg-black/80 backdrop-blur-sm text-amber-400 font-bold flex items-center gap-1 border border-zinc-800">
               <Star className="w-3 h-3 fill-amber-400" />
@@ -157,15 +157,15 @@ export const MovieCard: React.FC<MovieCardProps> = ({
           </h4>
         </div>
 
-        <div className="flex items-center justify-between text-xs text-zinc-400 font-mono">
-          <span className="text-[11px]">{movie.year || 'Unknown Year'}</span>
+        <div className="flex items-center justify-between gap-2 text-xs text-zinc-400 font-mono">
+          <span className="text-xs">{movie.year || 'Unknown Year'}</span>
           {isCurrentPlaying ? (
-            <span className="text-[10px] text-emerald-400 font-bold flex items-center gap-1 animate-pulse">
+            <span className="text-xs text-emerald-400 font-bold flex items-center gap-1 animate-pulse">
               <Radio className="w-3 h-3" />
-              PLAYING
+              Playing
             </span>
           ) : movie.timeSec > 0 ? (
-            <span className="text-[11px] text-zinc-400">{formatTime(movie.timeSec)} left off</span>
+            <span className="text-xs text-zinc-400">{formatTime(movie.timeSec)} in</span>
           ) : null}
         </div>
       </div>

@@ -375,7 +375,18 @@
   transform: translate3d(0, -5px, 0) scale(1.012);
 }
 
+/* Looping decoration stops when motion is off. MotionProvider also resolves to 'off' when the OS
+   asks for reduced motion. Spinners keep turning because they show that work is in progress. */
+[data-motion='off'] .liquid-caustic-amber,
+[data-motion='off'] .liquid-caustic-indigo,
+[data-motion='off'] .animate-pulse,
+[data-motion='off'] .animate-ping {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .liquid-caustic-amber, .liquid-caustic-indigo,
+  .animate-pulse, .animate-ping { animation: none !important; }
   .motion-rise, .motion-overlay, .motion-panel { animation: none !important; }
   .motion-lift:hover { transform: none !important; }
 }

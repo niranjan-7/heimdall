@@ -95,7 +95,7 @@ export const EpisodeCard: React.FC<EpisodeCardProps> = ({
             <div className="w-10 h-10 rounded-xl bg-white/[0.08] border border-white/15 flex items-center justify-center mb-1.5 shadow-inner">
               <Film className="w-5 h-5 text-amber-400 group-hover:text-amber-300 transition-colors" />
             </div>
-            <span className="text-[10px] uppercase font-mono tracking-widest text-zinc-300 font-bold">
+            <span className="text-xs uppercase font-mono tracking-widest text-zinc-300 font-bold">
               Heimdall Frame
             </span>
           </div>
@@ -106,7 +106,7 @@ export const EpisodeCard: React.FC<EpisodeCardProps> = ({
 
         {/* Top Badges (Select Checkbox, Ep Number & Watched Toggle) */}
         <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5 z-10">
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center flex-wrap gap-1.5">
             {/* Multi-Select Checkbox */}
             {(isSelectionMode || isSelected) && (
               <button
@@ -126,7 +126,7 @@ export const EpisodeCard: React.FC<EpisodeCardProps> = ({
             )}
 
             <span
-              className={`px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-bold tracking-tight shadow-md backdrop-blur-md ${
+              className={`px-2.5 py-0.5 rounded-lg text-xs whitespace-nowrap font-mono font-bold tracking-tight shadow-md backdrop-blur-md ${
                 isCurrentPlaying
                   ? 'bg-bifrost-amber text-zinc-950 font-black shadow-amber-500/40 ring-1 ring-amber-300/50'
                   : episode.completed
@@ -141,7 +141,7 @@ export const EpisodeCard: React.FC<EpisodeCardProps> = ({
             {episode.fileMissing && (
               <span
                 title="Video file removed to save disk space. Watch history and checkmarks are preserved."
-                className="px-2 py-0.5 rounded-lg text-[10px] font-bold tracking-tight shadow-md backdrop-blur-md flex items-center gap-1 bg-zinc-800/90 text-zinc-300 border border-zinc-700/80"
+                className="px-2 py-0.5 rounded-lg text-xs font-bold tracking-tight shadow-md backdrop-blur-md flex items-center gap-1 bg-zinc-800/90 text-zinc-300 border border-zinc-700/80"
               >
                 <Archive className="w-3 h-3 text-amber-400" />
                 Archived
@@ -160,7 +160,7 @@ export const EpisodeCard: React.FC<EpisodeCardProps> = ({
                         ? 'Anime Canon — Official story arc created for the anime adaptation'
                         : 'Manga Canon — 100% official manga story'
                 }
-                className={`px-2 py-0.5 rounded-lg text-[10px] font-bold tracking-tight shadow-md backdrop-blur-md flex items-center gap-1 border ${
+                className={`px-2 py-0.5 rounded-lg text-xs font-bold tracking-tight shadow-md backdrop-blur-md flex items-center gap-1 border ${
                   episode.fillerType === 'filler'
                     ? 'bg-rose-500/25 text-rose-200 border-rose-500/50 shadow-sm shadow-rose-950/40'
                     : episode.fillerType === 'mixed_canon'
@@ -197,9 +197,9 @@ export const EpisodeCard: React.FC<EpisodeCardProps> = ({
 
           <div className="flex items-center gap-1.5">
             {isCurrentPlaying && (
-              <span className="flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-400 text-zinc-950 font-black text-[10px] tracking-wide animate-pulse shadow-lg shadow-emerald-500/30">
+              <span className="flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-400 text-zinc-950 font-black text-xs tracking-wide animate-pulse shadow-lg shadow-emerald-500/30">
                 <Radio className="w-3 h-3 stroke-[3]" />
-                PLAYING
+                Playing
               </span>
             )}
 
@@ -222,7 +222,7 @@ export const EpisodeCard: React.FC<EpisodeCardProps> = ({
 
         {/* Duration badge on bottom right of thumbnail */}
         <div className="absolute bottom-2 right-2.5 z-10">
-          <span className="px-2 py-0.5 rounded-md bg-black/50 backdrop-blur-md text-[10px] font-mono text-zinc-200 border border-white/15 shadow-sm font-semibold">
+          <span className="px-2 py-0.5 rounded-md bg-black/50 backdrop-blur-md text-xs font-mono text-zinc-200 border border-white/15 shadow-sm font-semibold">
             {episode.durationSec > 0
               ? `${formatTime(episode.timeSec)} / ${formatTime(episode.durationSec)}`
               : episode.timeSec > 0
@@ -254,13 +254,13 @@ export const EpisodeCard: React.FC<EpisodeCardProps> = ({
         </h4>
 
         <div className="flex items-center justify-between text-xs text-zinc-300 font-mono">
-          <span className="truncate max-w-[150px] text-[11px] text-zinc-400" title={episode.fileName}>
+          <span className="truncate max-w-[150px] text-xs text-zinc-400" title={episode.fileName}>
             {episode.seasonName !== 'All Episodes' ? episode.seasonName : episode.fileName}
           </span>
 
           <div className="flex items-center gap-2 shrink-0">
             {relativeWatched && (
-              <span className="text-[10px] text-zinc-400">{relativeWatched}</span>
+              <span className="text-xs text-zinc-400">{relativeWatched}</span>
             )}
             {episode.timeSec > 0 && !isSelectionMode && (
               <button

@@ -188,17 +188,17 @@ export const FillerMatchModal: React.FC<FillerMatchModalProps> = ({
               >
                 <div className="flex-1 min-w-0">
                   <div className="text-sm font-semibold text-zinc-100 truncate">{r.title}</div>
-                  <div className="text-[11px] text-zinc-500 font-mono truncate">
+                  <div className="text-xs text-zinc-500 font-mono truncate">
                     {safeDecode(r.slug)}
                   </div>
                 </div>
                 {typeof r.score === 'number' && (
-                  <span className="text-[10px] font-mono text-zinc-400">
+                  <span className="text-xs font-mono text-zinc-400">
                     {Math.round(r.score * 100)}%
                   </span>
                 )}
                 {isCurrent && (
-                  <span className="px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-bold flex items-center gap-1">
+                  <span className="px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-xs font-bold flex items-center gap-1">
                     <Check className="w-3 h-3" />
                     Current
                   </span>
@@ -241,7 +241,7 @@ export const FillerMatchModal: React.FC<FillerMatchModalProps> = ({
                 className="w-20 px-2 py-1 text-xs bg-zinc-900 border border-surface-border rounded-lg text-zinc-200 focus:outline-none focus:border-rose-400"
               />
             </label>
-            <span className="text-[11px] text-zinc-500">
+            <span className="text-xs text-zinc-500">
               Your episode {firstLocal} → list episode {firstLocal + parsedOffset}. Use this when
               files are numbered per season but the list counts from the first season.
             </span>

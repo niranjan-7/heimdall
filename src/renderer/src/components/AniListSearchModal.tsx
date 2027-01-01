@@ -273,9 +273,7 @@ export const AniListSearchModal: React.FC<AniListSearchModalProps> = ({
                       {media.status && <span>• {media.status}</span>}
                     </div>
                     {media.title.native && (
-                      <p className="text-[11px] text-zinc-500 truncate mt-0.5">
-                        {media.title.native}
-                      </p>
+                      <p className="text-xs text-zinc-500 truncate mt-0.5">{media.title.native}</p>
                     )}
                   </div>
                   <div className="shrink-0">
@@ -313,14 +311,10 @@ export const AniListSearchModal: React.FC<AniListSearchModalProps> = ({
                       {show.voteAverage && <span>• ★ {show.voteAverage}</span>}
                     </div>
                     {show.originalName && show.originalName !== show.name && (
-                      <p className="text-[11px] text-zinc-500 truncate mt-0.5">
-                        {show.originalName}
-                      </p>
+                      <p className="text-xs text-zinc-500 truncate mt-0.5">{show.originalName}</p>
                     )}
                     {show.overview && (
-                      <p className="text-[11px] text-zinc-500 line-clamp-2 mt-0.5">
-                        {show.overview}
-                      </p>
+                      <p className="text-xs text-zinc-500 line-clamp-2 mt-0.5">{show.overview}</p>
                     )}
                   </div>
                   <div className="shrink-0">

@@ -327,7 +327,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                   <h4 className="text-xs font-bold text-zinc-200 uppercase tracking-wider">
                     Media Player Engine
                   </h4>
-                  <p className="text-[11px] text-zinc-400">
+                  <p className="text-xs text-zinc-400">
                     Choose your primary media playback engine
                   </p>
                 </div>
@@ -336,7 +336,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
               <button
                 type="button"
                 onClick={handleAutoDetectPlayers}
-                className="px-2.5 py-1 text-[11px] font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded-lg flex items-center gap-1.5 transition-colors"
+                className="px-2.5 py-1 text-xs font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded-lg flex items-center gap-1.5 transition-colors"
               >
                 <Search className="w-3.5 h-3.5 text-bifrost-amber" />
                 Detect Players
@@ -344,7 +344,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
             </div>
 
             {detectStatus && (
-              <div className="text-[11px] px-3 py-1.5 rounded-lg bg-bifrost-amber/10 border border-bifrost-amber/20 text-bifrost-amber animate-in fade-in">
+              <div className="text-xs px-3 py-1.5 rounded-lg bg-bifrost-amber/10 border border-bifrost-amber/20 text-bifrost-amber animate-in fade-in">
                 {detectStatus}
               </div>
             )}
@@ -380,11 +380,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
             {/* VLC Executable Path */}
             <div>
               <div className="flex justify-between items-center mb-1">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                <label className="text-xs font-semibold text-zinc-400">
                   VLC Executable Path
                 </label>
                 {(settings.preferredPlayer || 'vlc') === 'vlc' && (
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-bifrost-amber/15 text-bifrost-amber">
+                  <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-bifrost-amber/15 text-bifrost-amber">
                     Active Primary
                   </span>
                 )}
@@ -411,11 +411,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
             {/* mpv Executable Path */}
             <div>
               <div className="flex justify-between items-center mb-1">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                <label className="text-xs font-semibold text-zinc-400">
                   mpv Executable Path
                 </label>
                 {settings.preferredPlayer === 'mpv' && (
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-400">
+                  <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-400">
                     Active Primary
                   </span>
                 )}
@@ -448,7 +448,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                     <h5 className="text-xs font-semibold text-zinc-200">
                       Video Quality and Anime4K (mpv)
                     </h5>
-                    <p className="text-[10px] text-zinc-400">
+                    <p className="text-xs text-zinc-400">
                       Sharper scaling and Anime4K upscaling shaders. Only applies when mpv is the player.
                     </p>
                   </div>
@@ -466,7 +466,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
 
               {settings.enableAnime4K && (
                 <div className="space-y-2 pt-1 border-t border-zinc-800/60">
-                  <label className="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+                  <label className="block text-xs font-semibold text-zinc-400">
                     Video Quality
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -509,8 +509,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                               : 'bg-zinc-950/40 border-zinc-800 text-zinc-400 hover:text-zinc-200'
                           }`}
                         >
-                          <div className="text-[11px] font-bold">{preset.label}</div>
-                          <div className="text-[9px] text-zinc-500 leading-tight">{preset.desc}</div>
+                          <div className="text-xs font-bold">{preset.label}</div>
+                          <div className="text-xs text-zinc-500 leading-tight">{preset.desc}</div>
                         </button>
                       )
                     })}
@@ -518,7 +518,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
 
                   {(settings.anime4kPreset || '').startsWith('anime4k') && (
                     <div className="space-y-1.5">
-                      <label className="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+                      <label className="block text-xs font-semibold text-zinc-400">
                         Graphics Card
                       </label>
                       <div className="grid grid-cols-2 gap-1.5">
@@ -540,13 +540,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                                   : 'bg-zinc-950/40 border-zinc-800 text-zinc-400 hover:text-zinc-200'
                               }`}
                             >
-                              <div className="text-[11px] font-bold">{gpu.label}</div>
-                              <div className="text-[9px] text-zinc-500 leading-tight">{gpu.desc}</div>
+                              <div className="text-xs font-bold">{gpu.label}</div>
+                              <div className="text-xs text-zinc-500 leading-tight">{gpu.desc}</div>
                             </button>
                           )
                         })}
                       </div>
-                      <p className="text-[10px] text-amber-300/80 leading-snug">
+                      <p className="text-xs text-amber-300/80 leading-snug">
                         Anime4K runs on your graphics card for every frame. If playback stutters or
                         drops frames, pick &quot;Laptop / older GPU&quot; or HQ Scaling. Applies the
                         next time an episode starts in mpv.
@@ -558,7 +558,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
 
               {/* Custom mpv Arguments */}
               <div>
-                <label className="block text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-1">
+                <label className="block text-xs font-semibold text-zinc-400 mb-1">
                   Custom mpv Arguments (Optional)
                 </label>
                 <input
@@ -575,7 +575,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
           {/* Completion Threshold */}
           <div>
             <div className="flex justify-between items-center mb-1.5">
-              <label className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
+              <label className="text-xs font-semibold text-zinc-300">
                 Auto-Complete Threshold
               </label>
               <span className="text-xs font-bold text-bifrost-amber font-mono">
@@ -593,7 +593,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
               }
               className="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-bifrost-amber"
             />
-            <p className="text-[11px] text-zinc-500 mt-1">
+            <p className="text-xs text-zinc-500 mt-1">
               Marks episode as Watched & triggers AniList scrobble once progress reaches this threshold.
             </p>
           </div>
@@ -609,7 +609,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                   <h4 className="text-xs font-bold text-zinc-200 uppercase tracking-wider">
                     Stealth Playback & Memory Throttling
                   </h4>
-                  <p className="text-[11px] text-zinc-400">
+                  <p className="text-xs text-zinc-400">
                     Reduces background RAM to ~35–50 MB while video plays
                   </p>
                 </div>
@@ -639,13 +639,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                         : 'bg-zinc-900/40 border-zinc-800 text-zinc-400 hover:text-zinc-200'
                     }`}
                   >
-                    <div className="text-[11px] font-bold">{mode.label}</div>
-                    <div className="text-[9px] text-zinc-500 leading-tight mt-0.5">{mode.desc}</div>
+                    <div className="text-xs font-bold">{mode.label}</div>
+                    <div className="text-xs text-zinc-500 leading-tight mt-0.5">{mode.desc}</div>
                   </button>
                 )
               })}
             </div>
-            <p className="text-[10px] text-zinc-500 leading-snug">
+            <p className="text-xs text-zinc-500 leading-snug">
               When minimized or hidden, Heimdall pauses high-frequency UI updates and frees GPU composition buffers. The window automatically restores when playback ends.
             </p>
           </div>
@@ -661,7 +661,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                   <h4 className="text-xs font-bold text-zinc-200 uppercase tracking-wider">
                     Smart Subtitle Downloader
                   </h4>
-                  <p className="text-[11px] text-zinc-400">
+                  <p className="text-xs text-zinc-400">
                     64KB hash matching, language aliases & audio auto-sync
                   </p>
                 </div>
@@ -670,7 +670,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">
+                <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                   Preferred Subtitle Language
                 </label>
                 <select
@@ -693,7 +693,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">
+                <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                   OpenSubtitles API Key (Optional)
                 </label>
                 <input
@@ -706,7 +706,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">
+                <label className="block text-xs font-semibold text-zinc-300 mb-1.5">
                   TMDB API Key (Optional)
                 </label>
                 <input
@@ -716,7 +716,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                   placeholder="Your own TMDB v3 key (optional)"
                   className="w-full px-3 py-2 text-xs bg-zinc-950 border border-surface-border rounded-xl text-zinc-200 focus:outline-none focus:border-bifrost-amber font-mono"
                 />
-                <p className="text-[10px] text-zinc-500 mt-1 leading-snug">
+                <p className="text-xs text-zinc-500 mt-1 leading-snug">
                   Used for movie and TV show details. Heimdall includes a shared key; if searches start
                   failing, create a free key at themoviedb.org (Settings, then API) and paste the
                   &quot;API Key&quot; here.
@@ -727,7 +727,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
             <div className="flex items-center justify-between pt-1 border-t border-zinc-800/60">
               <div>
                 <span className="text-xs font-semibold text-zinc-200">Auto-Download Subtitles</span>
-                <p className="text-[10px] text-zinc-500">
+                <p className="text-xs text-zinc-500">
                   Automatically search and download missing subtitles on playback
                 </p>
               </div>
@@ -754,7 +754,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                   <h4 className="text-xs font-bold text-zinc-200 uppercase tracking-wider">
                     Discord Rich Presence
                   </h4>
-                  <p className="text-[11px] text-zinc-400">
+                  <p className="text-xs text-zinc-400">
                     Show &quot;Watching [Series] • Ep X&quot; on your Discord status
                   </p>
                 </div>
@@ -794,7 +794,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                     type="button"
                     onClick={handleReconnectDiscord}
                     disabled={isReconnectingDiscord}
-                    className="px-2 py-1 rounded-md text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 hover:bg-indigo-500/25 border border-indigo-500/30 transition-colors"
+                    className="px-2 py-1 rounded-md text-xs font-semibold bg-indigo-500/15 text-indigo-300 hover:bg-indigo-500/25 border border-indigo-500/30 transition-colors"
                   >
                     {isReconnectingDiscord ? 'Checking...' : 'Check / Reconnect'}
                   </button>
@@ -802,9 +802,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
 
                 {/* Client ID Customization */}
                 <div className="space-y-1">
-                  <label className="text-[11px] font-semibold text-zinc-300 flex items-center justify-between">
+                  <label className="text-xs font-semibold text-zinc-300 flex items-center justify-between">
                     <span>Discord Application Client ID</span>
-                    <span className="text-[10px] text-zinc-500">Default: 737663962677510245</span>
+                    <span className="text-xs text-zinc-500">Default: 737663962677510245</span>
                   </label>
                   <input
                     type="text"
@@ -815,7 +815,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                     }
                     className="w-full px-3 py-1.5 text-xs bg-zinc-900 border border-surface-border rounded-lg text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-indigo-500 font-mono"
                   />
-                  <p className="text-[10px] text-zinc-500">
+                  <p className="text-xs text-zinc-500">
                     Heimdall automatically broadcasts title, episode number, playtime, and AniList poster to your Discord profile.
                   </p>
                 </div>
@@ -834,7 +834,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                   <h4 className="text-xs font-bold text-zinc-200 uppercase tracking-wider">
                     AniList Auto-Scrobbler
                   </h4>
-                  <p className="text-[11px] text-zinc-400">
+                  <p className="text-xs text-zinc-400">
                     Automatically sync completed episodes to your AniList profile
                   </p>
                 </div>
@@ -868,7 +868,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                     <span className="text-xs font-bold text-zinc-100 block">
                       {settings.aniListUsername}
                     </span>
-                    <span className="text-[10px] text-emerald-400 font-medium">
+                    <span className="text-xs text-emerald-400 font-medium">
                       ✓ Connected & Ready to Scrobble
                     </span>
                   </div>
@@ -913,7 +913,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                 </div>
 
                 <div className="space-y-2 pt-1">
-                  <div className="flex items-center justify-between text-[11px] text-zinc-400">
+                  <div className="flex items-center justify-between text-xs text-zinc-400">
                     <span>Click to authorize in your browser:</span>
                     <a
                       href="https://anilist.co/api/v2/oauth/authorize?client_id=27521&response_type=token"
@@ -925,13 +925,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                     </a>
                   </div>
 
-                  <div className="p-2.5 rounded-lg bg-sky-950/40 border border-sky-800/40 text-[11px] text-sky-200/90 leading-relaxed">
+                  <div className="p-2.5 rounded-lg bg-sky-950/40 border border-sky-800/40 text-xs text-sky-200/90 leading-relaxed">
                     💡 <b>How to get your token:</b> Click the link above, log in, and click <b>Authorize</b>. Even if the page shows <i>&quot;API route not found&quot;</i>, your token is in the address bar! Simply copy the <b>full URL from your browser address bar</b> and paste it into the box above. Heimdall will extract the token automatically!
                   </div>
                 </div>
 
                 {tokenFeedback && (
-                  <p className="text-[11px] font-medium text-amber-400">{tokenFeedback}</p>
+                  <p className="text-xs font-medium text-amber-400">{tokenFeedback}</p>
                 )}
               </div>
             )}
@@ -947,7 +947,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                 <h4 className="text-xs font-bold text-zinc-200 uppercase tracking-wider">
                   Video Preview Thumbnails
                 </h4>
-                <p className="text-[11px] text-zinc-400">
+                <p className="text-xs text-zinc-400">
                   Generate 16:9 local video frames for episode cards using bundled FFmpeg
                 </p>
               </div>
@@ -976,7 +976,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                   <h4 className="text-xs font-bold text-zinc-200 uppercase tracking-wider">
                     Interface & Theme Style
                   </h4>
-                  <p className="text-[11px] text-zinc-400">
+                  <p className="text-xs text-zinc-400">
                     Switch between dynamic reactive acrylic, minimalist obsidian dark, or pitch-black OLED
                   </p>
                 </div>
@@ -1010,7 +1010,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                     <Check className="w-3.5 h-3.5 text-amber-400" />
                   )}
                 </div>
-                <p className="text-[10px] text-zinc-400 leading-snug">
+                <p className="text-xs text-zinc-400 leading-snug">
                   Translucent acrylic blur, reflects your desktop wallpaper, optical caustics
                 </p>
               </button>
@@ -1041,7 +1041,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                     <Check className="w-3.5 h-3.5 text-amber-400" />
                   )}
                 </div>
-                <p className="text-[10px] text-zinc-400 leading-snug">
+                <p className="text-xs text-zinc-400 leading-snug">
                   Solid opaque obsidian dark theme, crisp borders, zero distraction
                 </p>
               </button>
@@ -1070,7 +1070,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                     <Check className="w-3.5 h-3.5 text-amber-400" />
                   )}
                 </div>
-                <p className="text-[10px] text-zinc-400 leading-snug">
+                <p className="text-xs text-zinc-400 leading-snug">
                   True pitch-black #000000, max contrast with vivid amber accents
                 </p>
               </button>
@@ -1087,7 +1087,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                 <h4 className="text-xs font-bold text-zinc-200 uppercase tracking-wider">
                   Interface Motion
                 </h4>
-                <p className="text-[11px] text-zinc-400">
+                <p className="text-xs text-zinc-400">
                   Entrance, hover and transition animations. Also turned off automatically when your
                   OS asks to reduce motion
                 </p>
@@ -1117,7 +1117,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                       <span className="text-xs font-bold text-zinc-100">{opt.label}</span>
                       {active && <Check className="w-3.5 h-3.5 text-amber-400" />}
                     </div>
-                    <p className="text-[10px] text-zinc-400 leading-snug">{opt.desc}</p>
+                    <p className="text-xs text-zinc-400 leading-snug">{opt.desc}</p>
                   </button>
                 )
               })}
@@ -1134,7 +1134,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                 <h4 className="text-xs font-bold text-zinc-200 uppercase tracking-wider">
                   Dim Filler Episode Cards
                 </h4>
-                <p className="text-[11px] text-zinc-400">
+                <p className="text-xs text-zinc-400">
                   Subtly dim non-manga filler cards in the episode grid so official canon story episodes stand out
                 </p>
               </div>
@@ -1163,7 +1163,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                   <h4 className="text-xs font-bold text-zinc-200 uppercase tracking-wider">
                     Updates & Data Preservation
                   </h4>
-                  <p className="text-[11px] text-zinc-400">
+                  <p className="text-xs text-zinc-400">
                     Your library and settings are backed up before every update
                   </p>
                 </div>
@@ -1174,7 +1174,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                   type="button"
                   disabled={backingUp}
                   onClick={handleCreateBackup}
-                  className="px-2.5 py-1 text-[11px] font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 rounded-lg flex items-center gap-1.5 transition-colors"
+                  className="px-2.5 py-1 text-xs font-medium bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 rounded-lg flex items-center gap-1.5 transition-colors"
                   title="Create an instant JSON snapshot of all series, movies, and settings"
                 >
                   <Archive className="w-3.5 h-3.5 text-zinc-400" />
@@ -1185,7 +1185,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                   type="button"
                   disabled={checkingUpdate || downloadingUpdate}
                   onClick={handleCheckForUpdates}
-                  className="px-2.5 py-1 text-[11px] font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-200 rounded-lg flex items-center gap-1.5 transition-colors disabled:opacity-50"
+                  className="px-2.5 py-1 text-xs font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-200 rounded-lg flex items-center gap-1.5 transition-colors disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 text-bifrost-amber ${checkingUpdate ? 'animate-spin' : ''}`} />
                   {checkingUpdate ? 'Checking...' : 'Check Updates'}
@@ -1194,13 +1194,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
             </div>
 
             {backupStatus && (
-              <div className="text-[11px] px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center gap-1.5 animate-in fade-in">
+              <div className="text-xs px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center gap-1.5 animate-in fade-in">
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                 <span>{backupStatus}</span>
               </div>
             )}
 
-            <div className="flex items-center justify-between gap-3 text-[11px]">
+            <div className="flex items-center justify-between gap-3 text-xs">
               <div>
                 <span className="text-zinc-300 font-medium">Update channel</span>
                 <p className="text-zinc-500">
@@ -1211,7 +1211,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                 value={settings.updateChannel || 'stable'}
                 onChange={(e) => handleChannelChange(e.target.value as UpdateChannel)}
                 disabled={checkingUpdate || downloadingUpdate}
-                className="bg-zinc-900 border border-zinc-800 text-zinc-200 rounded-lg px-2 py-1 text-[11px] focus:outline-none focus:border-bifrost-amber/50"
+                className="bg-zinc-900 border border-zinc-800 text-zinc-200 rounded-lg px-2 py-1 text-xs focus:outline-none focus:border-bifrost-amber/50"
               >
                 <option value="stable">Stable</option>
                 <option value="beta">Beta</option>
@@ -1219,14 +1219,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
             </div>
 
             {updateNotice && (
-              <div className="text-[11px] px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-surface-border text-zinc-300 flex items-center gap-1.5 animate-in fade-in">
+              <div className="text-xs px-3 py-1.5 rounded-lg bg-zinc-900/80 border border-surface-border text-zinc-300 flex items-center gap-1.5 animate-in fade-in">
                 <ExternalLink className="w-3.5 h-3.5 shrink-0 text-bifrost-amber" />
                 <span>{updateNotice}</span>
               </div>
             )}
 
             {updateError && (
-              <div className="text-[11px] px-3 py-1.5 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 flex items-center gap-1.5 animate-in fade-in">
+              <div className="text-xs px-3 py-1.5 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 flex items-center gap-1.5 animate-in fade-in">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>{updateError}</span>
               </div>
@@ -1241,11 +1241,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                       <span className="text-xs font-bold text-amber-300">
                         Version {updateInfo.latestVersion} Available
                       </span>
-                      <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                      <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
                         New Update
                       </span>
                     </div>
-                    <p className="text-[11px] text-zinc-400 mt-0.5">
+                    <p className="text-xs text-zinc-400 mt-0.5">
                       Current version: <span className="font-mono text-zinc-300">v{updateInfo.currentVersion}</span>
                       {updateInfo.releaseDate && ` • Released ${updateInfo.releaseDate}`}
                     </p>
@@ -1274,7 +1274,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
 
                 {/* Release notes */}
                 {updateInfo.releaseNotes && (
-                  <div className="text-[11px] text-zinc-300 bg-zinc-950/70 p-2.5 rounded-lg border border-zinc-800/80 max-h-24 overflow-y-auto whitespace-pre-wrap font-mono leading-relaxed">
+                  <div className="text-xs text-zinc-300 bg-zinc-950/70 p-2.5 rounded-lg border border-zinc-800/80 max-h-24 overflow-y-auto whitespace-pre-wrap font-mono leading-relaxed">
                     {updateInfo.releaseNotes}
                   </div>
                 )}
@@ -1282,7 +1282,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                 {/* Download Progress */}
                 {downloadingUpdate && (
                   <div className="space-y-1.5 pt-1">
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-xs">
                       <span className="text-amber-300 font-medium flex items-center gap-1.5">
                         <RefreshCw className="w-3 h-3 animate-spin" />
                         Downloading and preparing installer...
@@ -1297,7 +1297,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                         style={{ width: `${downloadProgress?.percent || 0}%` }}
                       />
                     </div>
-                    <p className="text-[10px] text-zinc-400">
+                    <p className="text-xs text-zinc-400">
                       Your library and settings were backed up first. The download is checked
                       against its published checksum before it installs.
                     </p>
@@ -1305,15 +1305,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, o
                 )}
               </div>
             ) : updateInfo ? (
-              <div className="text-[11px] px-3 py-2 rounded-lg bg-zinc-900/80 border border-surface-border text-zinc-400 flex items-center justify-between">
+              <div className="text-xs px-3 py-2 rounded-lg bg-zinc-900/80 border border-surface-border text-zinc-400 flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-zinc-300">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                   Heimdall is up to date (v{updateInfo.currentVersion})
                 </span>
-                <span className="text-[10px] text-zinc-500 capitalize">{updateInfo.channel} channel</span>
+                <span className="text-xs text-zinc-500 capitalize">{updateInfo.channel} channel</span>
               </div>
             ) : (
-              <div className="text-[11px] px-3 py-2 rounded-lg bg-zinc-900/60 border border-surface-border text-zinc-400 flex items-center justify-between">
+              <div className="text-xs px-3 py-2 rounded-lg bg-zinc-900/60 border border-surface-border text-zinc-400 flex items-center justify-between">
                 <span>Checking for updates…</span>
               </div>
             )}
