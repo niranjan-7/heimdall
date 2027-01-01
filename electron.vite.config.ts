@@ -1,7 +1,10 @@
+import { readFileSync } from 'fs'
 import { resolve } from 'path'
 import { defineConfig, externalizeDepsPlugin } from 'electron-vite'
 import type { Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+
+const { version } = JSON.parse(readFileSync(resolve('package.json'), 'utf8')) as { version: string }
 
 // Content Security Policy for the packaged app's window. Scripts and styles come only from the app
 // itself; images may also come from AniList/TMDB (https), data: URLs and the thumbnail and image protocols.
@@ -39,6 +42,9 @@ export default defineConfig({
     plugins: [externalizeDepsPlugin()]
   },
   renderer: {
+    define: {
+      __APP_VERSION__: JSON.stringify(version)
+    },
     resolve: {
       alias: {
         '@renderer': resolve('src/renderer/src')

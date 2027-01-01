@@ -33,6 +33,9 @@ GitHub release, so write it for the people who use the app.
 - The drifting background glows in Liquid Glass and the pulsing badges now stop when Interface Motion
   is Off or your system asks for reduced motion.
 
+### Fixed
+- The sidebar shows the version you have installed. It always said v1.4.0 before.
+
 ## [1.6.0] - 2026-11-28
 
 ### Added

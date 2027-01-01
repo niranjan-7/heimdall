@@ -320,7 +320,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 Update
               </span>
             ) : (
-              <span className="text-xs text-zinc-500 font-mono">v1.4.0</span>
+              <span className="text-xs text-zinc-500 font-mono">v{__APP_VERSION__}</span>
             )}
           </div>
         </button>
