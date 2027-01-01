@@ -80,13 +80,13 @@ export const FreeSpaceModal: React.FC<FreeSpaceModalProps> = ({
             }`}
           >
             <div>
-              <span className="text-[11px] uppercase tracking-wider font-bold opacity-80 block">
+              <span className="text-xs uppercase tracking-wider font-bold opacity-80 block">
                 {isFiller ? 'Filler Episodes' : 'Watched Episodes'}
               </span>
               <span className="text-2xl font-black">{preview.count} files</span>
             </div>
             <div className="text-right">
-              <span className="text-[11px] uppercase tracking-wider font-bold opacity-80 block">
+              <span className="text-xs uppercase tracking-wider font-bold opacity-80 block">
                 Space to Reclaim
               </span>
               <span className="text-2xl font-black font-mono">~{preview.totalFormatted}</span>

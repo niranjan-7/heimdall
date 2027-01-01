@@ -507,7 +507,7 @@ export class RemoteServer {
       letter-spacing: -0.3px;
     }
     .badge {
-      font-size: 10px;
+      font-size: 12px;
       text-transform: uppercase;
       font-weight: 700;
       padding: 2px 7px;
@@ -576,7 +576,7 @@ export class RemoteServer {
       overflow: hidden;
     }
     .card-sub {
-      font-size: 11px;
+      font-size: 12px;
       color: #71717a;
       margin-bottom: 8px;
     }
@@ -620,7 +620,7 @@ export class RemoteServer {
       max-width: 200px;
     }
     .now-time {
-      font-size: 11px;
+      font-size: 12px;
       font-mono;
       color: #a1a1aa;
     }
@@ -663,7 +663,7 @@ export class RemoteServer {
       <span>🛡️ Heimdall</span>
       <span class="badge">Remote</span>
     </div>
-    <div id="connStatus" style="font-size: 11px; color: #10b981;">● Live Sync</div>
+    <div id="connStatus" style="font-size: 12px; color: #10b981;">● Live Sync</div>
   </header>
 
   <div id="pairNotice" style="display: none; margin: 16px; padding: 14px; border-radius: 12px; background: #18181b; border: 1px solid #3f3f46; font-size: 13px; line-height: 1.5; color: #e4e4e7;">
@@ -689,7 +689,7 @@ export class RemoteServer {
     <div class="now-playing-info">
       <div>
         <div class="now-title" id="nowTitle">Playing Media</div>
-        <div style="font-size: 10px; color: #f59e0b;" id="nowPlayer">Desktop Player</div>
+        <div style="font-size: 12px; color: #f59e0b;" id="nowPlayer">Desktop Player</div>
       </div>
       <div class="now-time" id="nowTimeDisplay">00:00 / 00:00</div>
     </div>

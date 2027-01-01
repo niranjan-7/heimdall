@@ -61,11 +61,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <h1 className="text-sm font-black tracking-wider text-zinc-100 uppercase">
                 Heimdall
               </h1>
-              <span className="text-[10px] uppercase font-bold tracking-widest px-1.5 py-0.5 rounded bg-bifrost-amber/15 text-bifrost-amber border border-bifrost-amber/30">
+              <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-bifrost-amber/15 text-bifrost-amber border border-bifrost-amber/30">
                 VLC
               </span>
             </div>
-            <p className="text-[10px] text-zinc-400">All-Seeing Media Tracker</p>
+            <p className="text-xs text-zinc-400">All-Seeing Media Tracker</p>
           </div>
         </div>
 
@@ -109,7 +109,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Library Scrollable List */}
       <div className="flex-1 overflow-y-auto p-3 space-y-1.5">
-        <div className="px-3 pt-1 pb-1 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase flex items-center justify-between">
+        <div className="px-3 pt-1 pb-1 text-xs font-semibold tracking-wider text-zinc-500 uppercase flex items-center justify-between">
           <span>{viewMode === 'series' ? 'Series' : 'Movies'} Library</span>
           <Sparkles className="w-3.5 h-3.5 text-zinc-600" />
         </div>
@@ -120,7 +120,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <div className="p-6 text-center text-zinc-500 space-y-2 mt-4">
               <Film className="w-8 h-8 mx-auto stroke-1 text-zinc-600" />
               <p className="text-xs">No series added yet.</p>
-              <p className="text-[11px] text-zinc-600">
+              <p className="text-xs text-zinc-600">
                 Click &quot;Add Series Folder&quot; to import your series.
               </p>
             </div>
@@ -175,7 +175,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       {series.aniListTitle || series.title}
                     </span>
 
-                    <div className="flex items-center justify-between text-[10px] text-zinc-500 font-mono mt-1">
+                    <div className="flex items-center justify-between text-xs text-zinc-500 font-mono mt-1">
                       <span>{completedEpisodes}/{totalEpisodes} watched</span>
                       <span className="font-semibold text-zinc-400">{progressPercent}%</span>
                     </div>
@@ -197,7 +197,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <div className="p-6 text-center text-zinc-500 space-y-2 mt-4">
               <Film className="w-8 h-8 mx-auto stroke-1 text-zinc-600" />
               <p className="text-xs">No movies imported.</p>
-              <p className="text-[11px] text-zinc-600">
+              <p className="text-xs text-zinc-600">
                 Click &quot;Add Movies Folder&quot; to scan films.
               </p>
             </div>
@@ -245,7 +245,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       {movie.title}
                     </span>
 
-                    <div className="flex items-center justify-between text-[10px] text-zinc-500 font-mono mt-1">
+                    <div className="flex items-center justify-between text-xs text-zinc-500 font-mono mt-1">
                       <span>{movie.year || 'Movie'}</span>
                       <span className="font-semibold text-zinc-400">
                         {movie.completed ? 'Watched' : progressPercent > 0 ? `${progressPercent}%` : ''}
@@ -281,7 +281,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <Smartphone className="w-4 h-4 text-amber-500 group-hover:scale-110 transition-transform" />
               <span className="text-xs font-medium text-zinc-300 group-hover:text-amber-200">Mobile Remote</span>
             </div>
-            <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 font-bold border border-amber-500/30">QR</span>
+            <span className="text-xs px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 font-bold border border-amber-500/30">QR</span>
           </button>
         )}
 
@@ -295,7 +295,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <Sparkles className="w-4 h-4 text-amber-500 group-hover:scale-110 transition-transform" />
               <span className="text-xs font-medium">UI Theme</span>
             </div>
-            <span className="text-[10px] px-2 py-0.5 rounded-md font-bold uppercase tracking-wider border border-white/10 bg-white/5 text-amber-300">
+            <span className="text-xs px-2 py-0.5 rounded-md font-bold border border-white/10 bg-white/5 text-amber-300">
               {currentTheme === 'classic_dark'
                 ? 'Classic Dark'
                 : currentTheme === 'oled_black'
@@ -315,12 +315,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
           <div className="flex items-center gap-1.5">
             {hasUpdate ? (
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-[10px] font-bold text-amber-300 shadow-sm animate-pulse">
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-xs font-bold text-amber-300 shadow-sm animate-pulse">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                 Update
               </span>
             ) : (
-              <span className="text-[10px] text-zinc-500 font-mono">v1.4.0</span>
+              <span className="text-xs text-zinc-500 font-mono">v1.4.0</span>
             )}
           </div>
         </button>

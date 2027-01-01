@@ -28,6 +28,10 @@ GitHub release, so write it for the people who use the app.
   nothing if no candidate is a good match. Before, a Western show could be attached to the nearest
   sounding anime. Use Fix match if one is not found.
 - A show matched to TMDB has no filler guide or AniList sync, since those only exist for anime.
+- Small text is easier to read: nothing in the app or the phone remote is smaller than 12px now, and
+  badges and settings labels are no longer in capitals.
+- The drifting background glows in Liquid Glass and the pulsing badges now stop when Interface Motion
+  is Off or your system asks for reduced motion.
 
 ## [1.6.0] - 2026-11-28
 

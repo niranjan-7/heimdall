@@ -140,7 +140,7 @@ export const MovieMatchModal: React.FC<MovieMatchModalProps> = ({
                       <span className="text-xs text-zinc-400 font-mono">({res.year})</span>
                     )}
                     {res.vote_average && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-0.5">
+                      <span className="text-xs px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-0.5">
                         <Star className="w-3 h-3 fill-amber-300 text-amber-300" />
                         {res.vote_average}
                       </span>

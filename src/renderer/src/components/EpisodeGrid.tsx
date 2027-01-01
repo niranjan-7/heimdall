@@ -229,7 +229,7 @@ export const EpisodeGrid: React.FC<EpisodeGridProps> = ({
         ) : (
           <div className="flex items-center gap-2 text-xs font-semibold text-zinc-300">
             <Layers className="w-4 h-4 text-bifrost-amber" />
-            <span>Episodes ({series.episodes.length})</span>
+            <span className="whitespace-nowrap">Episodes ({series.episodes.length})</span>
           </div>
         )}
 
@@ -260,7 +260,7 @@ export const EpisodeGrid: React.FC<EpisodeGridProps> = ({
               <button
                 key={item.id}
                 onClick={() => setFilterStatus(item.id)}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                   filterStatus === item.id
                     ? 'bg-amber-500/20 text-amber-300 font-bold border border-amber-500/40 shadow-sm'
                     : 'text-zinc-400 hover:text-zinc-200'
@@ -284,7 +284,7 @@ export const EpisodeGrid: React.FC<EpisodeGridProps> = ({
                 <button
                   key={item.id}
                   onClick={() => setCanonFilter(item.id)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                     canonFilter === item.id
                       ? item.id === 'canon_only'
                         ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-500/40 shadow-sm font-bold'

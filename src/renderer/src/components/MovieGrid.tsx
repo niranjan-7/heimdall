@@ -95,7 +95,7 @@ export const MovieGrid: React.FC<MovieGridProps> = ({
               <button
                 key={item.id}
                 onClick={() => setFilterStatus(item.id)}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors ${
+                className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
                   filterStatus === item.id
                     ? 'bg-zinc-800 text-zinc-100 font-semibold'
                     : 'text-zinc-400 hover:text-zinc-200'
